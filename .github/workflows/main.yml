@@ -7,26 +7,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Unzip
         run: |
           unzip -o *.zip -d app
           ls app
+
       - name: Setup Node 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Build APK
         run: |
           cd app
-          ls
           npm install
           npm run build
-          npx cap init Salatuk com.salatuk.app --web-dir=dist
-          npx cap add android
           npx cap sync
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
